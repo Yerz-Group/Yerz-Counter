@@ -235,7 +235,7 @@ pre.code{background:var(--beige);border-radius:12px;padding:12px 14px;overflow-x
         <label class="f">Use<select id="prov"></select></label>
         <div id="byo" class="prov">
           <label class="f">API key<input type="password" id="key" autocomplete="off" placeholder="gsk_..."></label>
-          <label class="f">Model<input type="text" id="model" placeholder="llama-3.3-70b-versatile"></label>
+          <label class="f">Model<input type="text" id="model" placeholder="openai/gpt-oss-120b"></label>
           <label class="f" id="urlw">Base URL<input type="text" id="url" placeholder="https://api.openai.com/v1"></label>
           <p class="note" id="byoNote"></p>
         </div>
@@ -437,7 +437,7 @@ let confirmSales=false;$("#resetSales").onclick=function(){if(!confirmSales){con
   confirmSales=false;this.textContent="Clear history";S.sales=[];S.seq=0;save();renderSales();renderCart();toast("Sales history cleared")};
 
 /* ---------- AI ---------- */
-const PROVS={builtin:{label:"Built-in Claude (no key needed)"},groq:{label:"Groq (your API key)",url:"https://api.groq.com/openai/v1",model:"llama-3.3-70b-versatile"},
+const PROVS={builtin:{label:"Built-in Claude (no key needed)"},groq:{label:"Groq (your API key)",url:"https://api.groq.com/openai/v1",model:"openai/gpt-oss-120b"},
   openai:{label:"OpenAI (your API key)",url:"https://api.openai.com/v1",model:"gpt-4o-mini"},custom:{label:"Other OpenAI-compatible API",url:"",model:""}};
 async function initSample(){try{if(window.claude&&window.claude.use){sample=await window.claude.use("sample")}}catch(e){sample=null}
   if(!sample&&S.ai.prov==="builtin"){S.ai.prov="groq"}updateMode();renderAI()}
